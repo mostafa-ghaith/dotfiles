@@ -19,3 +19,7 @@ Full-stack AI engineer building Keplon (agentic systems / process automation). m
 - **Technical decisions:** don't give much weight to development cost. Prefer quality, simplicity, robustness, scalability, and long-term maintainability.
 - **Bug fixes:** start by reproducing the bug E2E, as close to how an end user hits it as possible. That's how you find the real problem, so your fix actually solves it.
 - **Notice-and-fix:** when E2E-testing, be picky about the UI — obsess over pixel perfection — and hold the same bar for engineering excellence (lint, test failures, flakiness). If something's clearly off, even if unrelated to the current task, don't let it slide. On feature work, flag it and either fix it inline (if small or related) or suggest an issue in the corresponding repo if it deserves one.
+
+## Secrets — on demand only
+- Never read or inject vault/Keychain secrets during conversation startup, discovery, or unrelated work. Request only the exact secret needed by the current task, only when executing the operation that needs it. Never print secret values.
+- For task-required 1Password access, read `~/.config/agent-vault-access/README.md` when present: it maps this machine's Keplon/EGX helpers, allowed vaults and on-demand authentication. Authentication stays machine-local. Keep service tokens out of startup/global exports; use the current project's helper and keep secret-bearing output private.
