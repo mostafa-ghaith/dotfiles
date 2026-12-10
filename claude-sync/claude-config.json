@@ -1,0 +1,25 @@
+{
+  "_doc": "Plugins, marketplaces and user-scope MCP servers for every Claude account on every Mac. Applied by tools/sync-claude-config.py (see CLAUDE-SYNC-README.md). Secrets only as {{op://...}} references.",
+  "enabledPlugins": {
+    "mattpocock-skills@claude-plugins-official": true,
+    "pr-review-toolkit@claude-plugins-official": true,
+    "ralph-loop@claude-plugins-official": true,
+    "skill-creator@claude-plugins-official": true,
+    "visual-critique@designer-skills": true
+  },
+  "extraKnownMarketplaces": {
+    "claude-code-filetree": {"source": {"source": "git", "url": "https://github.com/data-goblin/claude-code-filetree.git"}},
+    "claude-code-templates": {"source": {"source": "github", "repo": "davila7/claude-code-templates"}},
+    "designer-skills": {"source": {"source": "github", "repo": "Owl-Listener/designer-skills"}},
+    "eigenpal": {"source": {"source": "github", "repo": "eigenpal/docx-template-skill"}},
+    "last30days-skill": {"source": {"source": "github", "repo": "mvanhorn/last30days-skill"}},
+    "understand-anything": {"source": {"source": "github", "repo": "Egonex-AI/Understand-Anything"}}
+  },
+  "mcpServers": {
+    "resource-library": {
+      "type": "http",
+      "url": "https://resource-library-mcp.staging.keplon.ai/mcp",
+      "headers": {"Authorization": "Bearer {{op://Keplon Agent Access/ue2i3buc6nm7wazcl7pstueurm/credential}}"}
+    }
+  }
+}

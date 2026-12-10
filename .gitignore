@@ -1,9 +1,9 @@
 .claude/plugins/
 
-# claude-sync/ syncs only the agent instructions: AGENTS.md, its docs, the
-# instruction inbox, the three dotfiles-owned skills and the tune-setup tools.
-# Everything else that lands there (settings.json, .claude/, plugins...) stays
-# ignored, so settings sync creep can't come back.
+# claude-sync/ syncs the agent instructions (AGENTS.md, docs, inbox), the
+# dotfiles-owned skills, the tools, and claude-config.json (plugins, marketplaces,
+# MCP servers; merged into settings by a script, never a symlinked settings.json).
+# Everything else that lands there (settings.json, .claude/, plugins...) stays ignored.
 claude-sync/*
 !claude-sync/AGENTS.md
 !claude-sync/docs/
@@ -12,6 +12,7 @@ claude-sync/*
 !claude-sync/skills/
 !claude-sync/tools/
 !claude-sync/.tune-last-run
+!claude-sync/claude-config.json
 
 # Local backup helper outputs (never commit conversations/tarballs)
 claude-backups/
